@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>doge-signin demo</title>
+<style>
+  body{font-family:system-ui,sans-serif;color:#2F220C;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.45}
+  .warn{background:#fff3cd;border:2px solid #FDC606;padding:.75rem 1rem;border-radius:8px}
+  .key{background:#fff3cd;border:2px dashed #b00020;padding:.6rem .9rem;border-radius:8px;font-family:ui-monospace,monospace;font-size:.85rem;word-break:break-all}
+  button.page{font:inherit;font-weight:600;color:#2F220C;background:#FDC606;border:2px solid #FDC606;border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+  button.page:focus-visible{outline:3px solid #2F220C;outline-offset:2px}
+  pre{background:#f6f1e3;padding:1rem;border-radius:8px;min-height:4rem;overflow:auto}
+</style>
+</head>
+<body>
+<h1>&lt;doge-signin&gt; demo</h1>
+<p class="warn"><strong>Browser-only check: not access control.</strong> This page verifies the signature in your own
+browser, which only proves to <em>you</em> that the loop works. Anything a browser can check, its user can bypass.
+To protect real content, verify on a server or edge function you control.</p>
+
+<doge-signin network="testnet" statement="Sign in to the doge-signin demo. This does not cost anything."></doge-signin>
+
+<h2>No wallet? Try it with a throwaway key</h2>
+<p><button class="page" id="gen" type="button">Generate a throwaway test key and sign in on this page</button></p>
+<p class="key" id="keybox" hidden></p>
+<p>The key is created randomly in this page with <code>@dogejs/core</code>, is never stored or sent anywhere, and is a
+<strong>testnet demo key: never send coins to it</strong>. The button fills in the address, signs the challenge text and
+verifies it, exactly like pasting a signature from a real wallet.</p>
+
+<h2>Event log</h2>
+<pre id="log" aria-live="polite"></pre>
+
+<script src="../dist/signin.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

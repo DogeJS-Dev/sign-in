@@ -1,0 +1,78 @@
+{
+  "name": "@dogejs/signin",
+  "version": "0.6.1",
+  "description": "Sign in with Doge: prove ownership of a Dogecoin address by signing a challenge, with MyDoge, the DogeJS Wallet or any wallet that signs messages.",
+  "keywords": [
+    "dogecoin",
+    "doge",
+    "sign-in",
+    "authentication",
+    "login",
+    "message-signing",
+    "web-component"
+  ],
+  "homepage": "https://dogejs.com/signin/",
+  "bugs": {
+    "url": "https://github.com/DogeJS-Dev/sign-in/issues",
+    "email": "hello@dogejs.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DogeJS-Dev/sign-in.git"
+  },
+  "author": "DogeJS contributors <hello@dogejs.com> (https://dogejs.com/)",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.mjs",
+    "./dist/signin.js"
+  ],
+  "main": "dist/index.mjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    },
+    "./element": {
+      "types": "./dist/register.d.ts",
+      "import": "./dist/element.mjs"
+    },
+    "./verify": {
+      "types": "./dist/verify-entry.d.ts",
+      "import": "./dist/verify.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "unpkg": "dist/signin.js",
+  "files": [
+    "dist",
+    "THIRD_PARTY_LICENSES",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "prepare": "node -e \"if(!require('fs').existsSync('build.mjs'))process.exit(0);require('child_process').execSync('npm run build',{stdio:'inherit'})\""
+  },
+  "dependencies": {
+    "@dogejs/core": "github:DogeJS-Dev/core#v0.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
