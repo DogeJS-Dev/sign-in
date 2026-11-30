@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
-import { writeCoin } from '../pay/scripts/mark.mjs';
+import { writeCoin } from './scripts/mark.mjs';
 
 // The coin/pay mark comes from ONE file, pay-button/assets/mark.png (see scripts/mark.mjs).
 await writeCoin(process.cwd(), 'The DogeJS coin/pay mark as a data URI. Used on the sign-in button and the wallet row.');

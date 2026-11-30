@@ -40,7 +40,7 @@ Add it to a page with two lines:
 Nothing is on npm yet, so install straight from this repository (it needs a public repository, or a GitHub login that can read it). The `prepare` script builds `dist` as part of the install. For a plain page, copy `dist/signin.js` to your own static host and load it with a script tag, as above.
 
 ```sh
-npm install github:DogeJS-Dev/sign-in#v0.7.0
+npm install github:DogeJS-Dev/sign-in#v0.7.1
 ```
 
 Once the package is on npm this becomes `npm install @dogejs/signin`. This runs a whole sign-in on the server side, with a throwaway key standing in for the visitor's wallet:
@@ -81,7 +81,7 @@ The full reference, including every attribute and event, is in [docs/REFERENCE.m
 
 ## Status
 
-Version 0.7.0. It is not published to npm yet, so you install it from git. It has had no external security review. No real wallet and no real Dogecoin node has been used to test it; signing and verification rely on [core](https://github.com/DogeJS-Dev/core), which is also unreviewed.
+Version 0.7.1. It is not published to npm yet, so you install it from git. It has had no external security review. No real wallet and no real Dogecoin node has been used to test it; signing and verification rely on [core](https://github.com/DogeJS-Dev/core), which is also unreviewed.
 
 ## Contributing
 

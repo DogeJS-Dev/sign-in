@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 (2026-11-30)
+
+- Repository build: carries its own copy of the coin mark script and image, so a fresh clone builds on its own.
+
 ## 0.7.0
 
 Polish. Attributes, events, detail shapes, verification and CSS custom properties are unchanged; the new attributes are optional.
