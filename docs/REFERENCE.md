@@ -284,6 +284,8 @@ dialog; without it the chooser is a card on the page. The default path has no fo
    it with "sign message" in any wallet (Dogecoin Core: `dogecoin-cli signmessage "D..." "<challenge>"`), paste the
    signature, Verify. Field-level hints as before.
 
+0.7.0: the card says in one line, under the list, that nothing is remembered ("Nothing is saved on this device. The site only learns your address."). The manual path explains itself in plain words. New optional attributes: `mark` (image URL or `none`: replaces the coin on the button and the DogeJS Wallet row; the built-in mark is read at build time from `pay-button/assets/mark.png`, see the pay README, "The mark") and `disabled` (button mode). In button mode the dialog is a bottom sheet below 30rem (safe-area padding, grab handle, drag down to close, the keyboard does not cover the focused field); the button and dialog are hidden when printing. Host CSS to avoid a layout jump before the script loads: `doge-signin:not(:defined){display:inline-block;min-width:14.25rem;min-height:3rem;border-radius:12px;background:#f1ead7}`. Themes: the three ready-made themes in the pay README work here with `--doge-signin-*` in place of `--doge-pay-*`.
+
 A page-supplied `walletAdapter` gets its own row at the top of the list (name and optional `description`); one click runs
 address, sign, verify. Success (any path): green check, "Signed in", the address shortened with a Copy button (full address
 in the tooltip and to screen readers), network, Done (button mode) and Start over. Whatever a wallet returns is verified
@@ -391,7 +393,7 @@ npm run build     # dist/signin.js, dist/index.mjs, dist/element.mjs, dist/verif
 
 ## Status
 
-Version 0.6.0, not published to npm. Not audited. No real wallet and no real Dogecoin node has been used to test this package; see
+Version 0.7.0, not published to npm. Not audited. No real wallet and no real Dogecoin node has been used to test this package; see
 [What is and is not verified](#what-is-and-is-not-verified). Signing and verification rely on `@dogejs/core`, which is also not audited.
 
 ## Licence

@@ -1,6 +1,6 @@
 {
   "name": "@dogejs/signin",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Sign in with Doge: prove ownership of a Dogecoin address by signing a challenge, with MyDoge, the DogeJS Wallet or any wallet that signs messages.",
   "keywords": [
     "dogecoin",

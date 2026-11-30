@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0
+
+Polish. Attributes, events, detail shapes, verification and CSS custom properties are unchanged; the new attributes are optional.
+
+### Added
+- Phone bottom sheet (button mode, below 30rem): safe-area padding, grab handle, drag down to close, focused fields scrolled above the keyboard.
+- One line stating that nothing is remembered; friendlier text on the "Use another wallet" path.
+- `mark` and `disabled` attributes; the mark comes from the single build-time file `pay-button/assets/mark.png`.
+- Ink-coloured focus ring on the button (the yellow one was nearly invisible on light pages); disabled, forced-colors and print styles.
+
+### Tests
+- 210 -> 216 (new `test/aa4.test.ts`). `dist/signin.js` 114,691 B raw (was 112,103), 42.5 KB gzip -9 (was 41.7).
+
 ## 0.6.1
 
 Polish. Attributes, events, detail shapes, verification and CSS custom properties are unchanged.

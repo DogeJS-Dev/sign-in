@@ -125,6 +125,7 @@ font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospac
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes halo{from{transform:scale(1);opacity:.55}to{transform:scale(1.45);opacity:0}}
 @keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @keyframes dlgin{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
 /* Button mode */
 :host([mode=button]){display:inline-block;max-width:100%;vertical-align:middle}
@@ -137,7 +138,8 @@ box-shadow:0 1px 2px rgba(47,34,12,.18);transition:transform .12s ease,box-shado
 :host([button-block]) .trig{width:100%}
 .trig:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(47,34,12,.22);opacity:1}
 .trig:active{transform:none;box-shadow:0 1px 2px rgba(47,34,12,.18)}
-.trig:focus-visible{outline:3px solid var(--_accent);outline-offset:3px}
+.trig:focus-visible{outline:3px solid var(--_ink);outline-offset:3px}
+.trig:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 .trig img{width:var(--coin);height:var(--coin);flex:none;display:block}
 .trig[data-size=sm]{--h:2.5rem;--fs:.9375rem;--coin:1.5rem;--px:1rem;--r:10px}
 .trig[data-size=lg]{--h:3.75rem;--fs:1.3125rem;--coin:2.5rem;--px:1.5rem;--r:14px}
@@ -158,9 +160,13 @@ background:var(--_bg);color:var(--_ink);box-shadow:0 32px 80px rgba(35,26,9,.38)
 button.x{flex:none;width:2.25rem;min-width:2.25rem;min-height:2.25rem;height:2.25rem;padding:0;background:transparent;color:var(--_muted);border:1px solid var(--_line);border-radius:10px;display:grid;place-items:center}
 button.x:hover:not(:disabled){background:var(--_soft);color:var(--_ink);opacity:1}
 button.x svg{width:1rem;height:1rem}
-@media (max-width:30rem){.dlg{width:calc(100vw - 1rem)}.dlg .card{padding:1rem 1rem 1.25rem}.extra{padding:.75rem 1rem 1rem}}
+.grab{display:none}
+@media (max-width:30rem){.dlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:calc(100dvh - .75rem);transition:transform .2s ease}.dlg[open]{animation:sheet .25s cubic-bezier(.2,.8,.2,1)}.dlg.drag{transition:none}
+.grab{display:block;position:sticky;top:0;z-index:1;height:1.5rem;margin-bottom:-1.5rem;touch-action:none;cursor:grab}.grab::after{content:"";position:absolute;inset-inline-start:50%;transform:translateX(-50%);top:.5rem;width:2.5rem;height:.25rem;border-radius:99px;background:var(--_line2)}
+.dhead{touch-action:none}.dlg .card{padding:1.5rem 1rem calc(1.25rem + env(safe-area-inset-bottom,0px))}.extra{padding:.75rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))}}
+@media print{:host([mode=button]){display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (forced-colors:active){.challenge,.who,.dotn{border:1px solid CanvasText}.steps li.current .dotn{background:Highlight}}
+@media (forced-colors:active){.trig{border-color:ButtonText}.trig:disabled{border-color:GrayText}.challenge,.who,.dotn{border:1px solid CanvasText}.steps li.current .dotn{background:Highlight}}
 
 /* 0.6.0: wallet chooser, waiting, error and success panes */
 .wallets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
@@ -177,6 +183,7 @@ button.wrow:focus-visible{outline:2px solid var(--_ink);outline-offset:2px}
 .wside{flex:none;display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;color:var(--_muted)}
 .wside svg{width:1rem;height:1rem}
 .wside a{color:var(--_ink);text-decoration:underline;text-underline-offset:2px;padding:.5rem .25rem;min-height:2.75rem;display:inline-flex;align-items:center}
+.privacy{margin:.875rem 0 0;font-size:.8125rem;color:var(--_muted);text-align:center}
 .wside a:focus-visible{outline:2px solid var(--_ink);outline-offset:2px;border-radius:6px}
 .badge{display:inline-block;padding:.125rem .5rem;border-radius:99px;background:var(--_soft);border:1px solid var(--_line);font-size:.6875rem;font-weight:600;letter-spacing:.02em}
 details.manual{margin:.75rem 0 0;border:1px solid var(--_line);border-radius:12px;padding:0 .875rem}
@@ -438,7 +445,7 @@ interface Problem {
  */
 function createDogeSigninElement(): DogeSigninElementConstructor {
 return class DogeSigninElement extends HTMLElement {
-  static readonly observedAttributes = ['domain', 'statement', 'network', 'nonce', 'uri', 'expires-in', 'mode', 'button-style', 'button-size', 'button-label', 'button-block', 'wallet-url', 'wallets'];
+  static readonly observedAttributes = ['domain', 'statement', 'network', 'nonce', 'uri', 'expires-in', 'mode', 'button-style', 'button-size', 'button-label', 'button-block', 'wallet-url', 'wallets', 'mark', 'disabled'];
 
   private wallet: WalletAdapter | undefined;
   private challenge: Challenge | undefined;
@@ -523,7 +530,9 @@ return class DogeSigninElement extends HTMLElement {
     if (!this.isConnected) return;
     if (name.startsWith('button-') && this.trigger && this.isButton()) return this.drawTrigger();
     if (name === 'mode') this.unlock();
+    if (name === 'disabled' && this.trigger && this.isButton()) return this.drawTrigger();
     this.render();
+    if (name === 'mark' && this.trigger && this.isButton()) this.drawTrigger();
   }
 
   private isButton(): boolean {
@@ -605,6 +614,63 @@ return class DogeSigninElement extends HTMLElement {
     }
   }
 
+  /** The coin/pay mark: built in (pay-button/assets/mark.* at build time), or the `mark` attribute (an image URL; `none` hides it). */
+  private markImg(size: number): HTMLImageElement | undefined {
+    const attr = (this.getAttribute('mark') ?? '').trim();
+    if (attr.toLowerCase() === 'none') return undefined;
+    const i = el('img');
+    i.alt = '';
+    i.width = i.height = size;
+    i.src = attr !== '' ? attr : COIN_IMG;
+    if (attr !== '') i.addEventListener('error', () => { i.src = COIN_IMG; }, { once: true });
+    return i;
+  }
+
+  /** Phones (bottom sheet): drag the top of the sheet down to close it. Touch and pen only; the close button always works. */
+  private swipeToClose(dialog: HTMLDialogElement): void {
+    let startY = 0;
+    let dy = 0;
+    let t0 = 0;
+    let id = -1;
+    const sheet = (): boolean => typeof matchMedia === 'function' && matchMedia('(max-width:30rem)').matches;
+    const grabbed = (e: PointerEvent): boolean => {
+      const t = e.composedPath()[0] as Element | undefined;
+      return !!t && !!t.closest && !t.closest('button,a,summary,input,textarea') && !!t.closest('.grab,.dhead');
+    };
+    dialog.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || !sheet() || !grabbed(e) || dialog.scrollTop > 0) return;
+      id = e.pointerId;
+      startY = e.clientY;
+      dy = 0;
+      t0 = Date.now();
+      dialog.classList.add('drag');
+      try { dialog.setPointerCapture(id); } catch { /* not capturable */ }
+    });
+    dialog.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id) return;
+      dy = Math.max(0, e.clientY - startY);
+      dialog.style.transform = dy > 0 ? `translateY(${dy}px)` : '';
+    });
+    const end = (e: PointerEvent): void => {
+      if (e.pointerId !== id) return;
+      id = -1;
+      dialog.classList.remove('drag');
+      const fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > 0.5;
+      dialog.style.transform = '';
+      if (dy > 110 || fast) this.close();
+      dy = 0;
+    };
+    dialog.addEventListener('pointerup', end);
+    dialog.addEventListener('pointercancel', end);
+    // The on-screen keyboard must not cover the field being typed in.
+    dialog.addEventListener('focusin', (e) => {
+      const t = e.composedPath()[0] as HTMLElement | undefined;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && sheet() && typeof t.scrollIntoView === 'function') {
+        setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+      }
+    });
+  }
+
   private drawTrigger(): void {
     const t = this.trigger;
     if (!t) return;
@@ -614,11 +680,9 @@ return class DogeSigninElement extends HTMLElement {
     const size = za === 'sm' || za === 'lg' ? za : 'md';
     t.dataset['style'] = bstyle;
     t.dataset['size'] = size;
-    const img = el('img');
-    img.src = COIN_IMG;
-    img.alt = '';
-    img.width = img.height = 48;
-    t.replaceChildren(img, el('span', '', (this.getAttribute('button-label') ?? '').trim() || 'Sign in with Doge'));
+    t.disabled = this.hasAttribute('disabled');
+    const img = this.markImg(48);
+    t.replaceChildren(...(img ? [img] : []), el('span', '', (this.getAttribute('button-label') ?? '').trim() || 'Sign in with Doge'));
   }
 
   /** Puts the card where it belongs: straight in the shadow root, or in the dialog of button mode. */
@@ -645,7 +709,10 @@ return class DogeSigninElement extends HTMLElement {
         extra.hidden = slot.assignedNodes().length === 0;
       });
       extra.append(slot);
-      dialog.append(host, extra);
+      const grab = el('div', 'grab');
+      grab.setAttribute('aria-hidden', 'true');
+      dialog.append(grab, host, extra);
+      this.swipeToClose(dialog);
       this.cardHost = host;
       trigger.addEventListener('click', () => this.open());
       dialog.addEventListener('click', (e) => {
@@ -829,11 +896,8 @@ return class DogeSigninElement extends HTMLElement {
       li.dataset['wallet'] = 'dogejs';
       const g = el('span', 'glyph');
       g.setAttribute('aria-hidden', 'true');
-      const coin = el('img');
-      coin.src = COIN_IMG;
-      coin.alt = '';
-      coin.width = coin.height = 30;
-      g.append(coin);
+      const coin = this.markImg(30);
+      if (coin) g.append(coin);
       li.append(rowButton('DogeJS Wallet', 'Opens in a new window', g, () => this.runPopup()));
       list.append(li);
     }
@@ -848,7 +912,8 @@ return class DogeSigninElement extends HTMLElement {
     const mbody = el('div', 'mbody');
     manual.append(sum, mbody);
     if (show.has('manual')) choose.append(manual);
-    mbody.append(el('p', 'hint', 'Any wallet that can sign a message works: copy the text, sign it, paste the signature.'));
+    choose.append(el('p', 'privacy', 'Nothing is saved on this device. The site only learns your address.'));
+    mbody.append(el('p', 'hint', 'Works with any wallet that can sign a message. You will copy a short text, sign it in your wallet, then paste the result back here.'));
 
     // Progress indicator.
     const steps = el('ol', 'steps');

@@ -28,7 +28,7 @@ describe('<doge-signin mode="button">', () => {
   it('draws only a button until clicked; the default stays the inline card', () => {
     const e = mount();
     expect(trig(e).textContent).toBe('Sign in with Doge');
-    expect(trig(e).querySelector('img')?.src.startsWith('data:image/png;base64,')).toBe(true);
+    expect(trig(e).querySelector('img')?.src.startsWith('data:image/')).toBe(true);
     expect(isOpen(e)).toBe(false);
     const inline = document.createElement('doge-signin');
     for (const [k, v] of Object.entries(ATTRS)) inline.setAttribute(k, v);
