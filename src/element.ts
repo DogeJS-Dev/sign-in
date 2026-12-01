@@ -104,6 +104,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tick .mark{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:0;animation:draw .4s .3s ease-out both}
 .donebtn{min-width:8rem}
 .success .row{justify-content:center;margin-bottom:0}
+.success .row>button{flex:1 1 8rem}
 .success h3{font-size:1.125rem;font-weight:700;color:var(--_ink);margin-bottom:.75rem}
 .who{margin:0 auto .75rem;padding:.625rem .875rem;background:var(--_soft);border:1px solid var(--_line);border-radius:12px;
 font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8125rem;direction:ltr;unicode-bidi:isolate;word-break:break-all;user-select:all}

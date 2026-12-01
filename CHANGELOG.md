@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2 (2026-11-30)
+
+- Success screen: Done and Start over share the row evenly. CSS only; no change to messages, signing or verification. 1 test (217 in all).
+
 ## 0.7.1 (2026-11-30)
 
 - Repository build: carries its own copy of the coin mark script and image, so a fresh clone builds on its own.
